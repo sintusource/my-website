@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deohara Fresh Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #1a3d2b;
+    --green-mid: #2d6a4f;
+    --green-light: #52b788;
+    --green-pale: #d8f3dc;
+    --earth: #a0522d;
+    --cream: #fdf8f0;
+    --warm-white: #fffef9;
+    --gold: #e9a619;
+    --text-dark: #1c1c1c;
+    --text-muted: #5a5a4a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(26,61,43,0.97);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: #fff; letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--green-light); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a {
+    text-decoration: none; color: rgba(255,255,255,0.8);
+    font-size: 0.9rem; font-weight: 400; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--green-light); }
+  .nav-call {
+    background: var(--green-light); color: #fff !important;
+    padding: 0.5rem 1.2rem; border-radius: 100px;
+    font-weight: 500 !important;
+  }
+  .nav-call:hover { background: var(--green-mid); color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--green-dark);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 6rem 2.5rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(82,183,136,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-leaf {
+    position: absolute; font-size: 18rem; opacity: 0.04;
+    right: -4rem; top: -3rem; user-select: none; line-height: 1;
+  }
+  .hero-text { position: relative; z-index: 2; padding-right: 2rem; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.35);
+    color: var(--green-light); font-size: 0.8rem; font-weight: 500;
+    padding: 0.35rem 1rem; border-radius: 100px; margin-bottom: 1.5rem;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: #fff; margin-bottom: 1.2rem;
+  }
+  .hero h1 em { color: var(--green-light); font-style: normal; }
+  .hero-sub {
+    font-size: 1.1rem; color: rgba(255,255,255,0.65);
+    font-weight: 300; line-height: 1.7; margin-bottom: 2rem;
+    max-width: 420px;
+  }
+  .hero-tagline {
+    display: inline-block;
+    background: var(--gold); color: var(--green-dark);
+    font-weight: 700; font-size: 0.85rem;
+    padding: 0.5rem 1.2rem; border-radius: 4px;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green-light); color: #fff;
+    padding: 0.9rem 2rem; border-radius: 100px;
+    text-decoration: none; font-weight: 500; font-size: 1rem;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #3a9e6f; transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.35); color: #fff;
+    padding: 0.9rem 2rem; border-radius: 100px;
+    text-decoration: none; font-weight: 400; font-size: 1rem;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--green-light); background: rgba(82,183,136,0.1); }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .info-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 1.2rem 1.5rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .info-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: rgba(82,183,136,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .info-card h3 { font-size: 0.85rem; color: var(--green-light); font-weight: 500; margin-bottom: 3px; }
+  .info-card p { font-size: 0.95rem; color: rgba(255,255,255,0.8); line-height: 1.4; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 5rem 2.5rem; }
+  .section-label {
+    display: inline-block;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--green-mid);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--green-dark); margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--text-muted);
+    line-height: 1.7; max-width: 520px;
+  }
+  .section-header { margin-bottom: 3rem; }
+
+  /* ── PRODUCE ── */
+  #produce { background: var(--warm-white); }
+  .produce-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.2rem;
+  }
+  .produce-card {
+    background: var(--cream); border: 1px solid #e8eed8;
+    border-radius: 16px; padding: 1.5rem 1.2rem;
+    text-align: center; transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .produce-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(45,106,79,0.1); }
+  .produce-emoji { font-size: 2.8rem; display: block; margin-bottom: 0.7rem; }
+  .produce-name { font-weight: 500; font-size: 0.95rem; color: var(--green-dark); margin-bottom: 3px; }
+  .produce-tag { font-size: 0.78rem; color: var(--green-mid); }
+
+  /* ── OFFERS ── */
+  #offers { background: var(--green-dark); }
+  #offers .section-label { color: var(--green-light); }
+  #offers .section-title { color: #fff; }
+  #offers .section-sub { color: rgba(255,255,255,0.6); }
+  .offers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 1.2rem; }
+  .offer-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 1.8rem;
+    position: relative; overflow: hidden;
+    transition: background 0.2s;
+  }
+  .offer-card:hover { background: rgba(255,255,255,0.1); }
+  .offer-badge {
+    display: inline-block; background: var(--gold); color: var(--green-dark);
+    font-size: 0.78rem; font-weight: 700; padding: 3px 10px;
+    border-radius: 100px; margin-bottom: 1rem; text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .offer-card h3 { font-size: 1.15rem; font-weight: 500; color: #fff; margin-bottom: 0.4rem; }
+  .offer-card p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+  .offer-corner {
+    position: absolute; right: -8px; top: -8px;
+    font-size: 4rem; opacity: 0.08; user-select: none;
+  }
+
+  /* ── DELIVERY ── */
+  #delivery { background: var(--green-pale); }
+  .delivery-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .delivery-steps { display: flex; flex-direction: column; gap: 1.5rem; }
+  .step {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+  }
+  .step-num {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--green-mid); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step h4 { font-size: 1rem; font-weight: 500; color: var(--green-dark); margin-bottom: 3px; }
+  .step p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+  .delivery-highlight {
+    background: var(--green-dark); border-radius: 20px;
+    padding: 2.5rem; color: #fff; text-align: center;
+  }
+  .delivery-highlight .big { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--green-light); display: block; line-height: 1; margin-bottom: 0.4rem; }
+  .delivery-highlight p { color: rgba(255,255,255,0.7); font-size: 0.95rem; margin-bottom: 2rem; }
+  .delivery-phone {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--green-light); color: #fff;
+    padding: 1rem 1.8rem; border-radius: 100px;
+    font-weight: 500; font-size: 1.05rem;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .delivery-phone:hover { background: #3a9e6f; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--warm-white); }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 1.5rem; }
+  .contact-card {
+    background: var(--cream); border: 1px solid #e0e8d0;
+    border-radius: 16px; padding: 1.8rem;
+    transition: transform 0.2s;
+  }
+  .contact-card:hover { transform: translateY(-3px); }
+  .contact-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+  .contact-card h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--green-mid); font-weight: 500; margin-bottom: 0.5rem; }
+  .contact-card p { font-size: 1rem; color: var(--green-dark); font-weight: 400; line-height: 1.5; }
+  .contact-card a { color: var(--green-mid); text-decoration: none; font-weight: 500; }
+  .contact-card a:hover { color: var(--green-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-dark); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer span { color: var(--green-light); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; min-height: auto; }
+    .hero-right { margin-top: 2rem; }
+    .hero-text { padding-right: 0; }
+    .delivery-layout { grid-template-columns: 1fr; gap: 2rem; }
+    section { padding: 3.5rem 1.5rem; }
+    nav { padding: 1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Deohara <span>Fresh</span></div>
+  <ul>
+    <li><a href="#produce">Products</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#contact" class="nav-call">📞 Call Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-leaf">🌿</div>
+  <div class="hero-text">
+    <div class="hero-badge">🌱 Farm Fresh · Deohara</div>
+    <h1>Your Local<br><em>Fresh Market</em><br>in Deohara</h1>
+    <div class="hero-tagline">🏆 World's Best No.1 Shop</div>
+    <p class="hero-sub">The freshest vegetables, daily essentials, and household staples — all under one roof. Right near Sabzi Market on NH 10 Road.</p>
+    <div class="hero-btns">
+      <a href="#produce" class="btn-primary">See Our Products</a>
+      <a href="#offers" class="btn-outline">Today's Offers</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="info-card">
+      <div class="info-icon">📍</div>
+      <div>
+        <h3>Our Location</h3>
+        <p>Near Sabzi Market, NH 10 Road, Deohara</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">📞</div>
+      <div>
+        <h3>Call to Order</h3>
+        <p>+91 99172 687186</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🚚</div>
+      <div>
+        <h3>Home Delivery</h3>
+        <p>We deliver fresh groceries right to your doorstep in Deohara</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">⏰</div>
+      <div>
+        <h3>Open Daily</h3>
+        <p>7:00 AM – 9:00 PM · All days of the week</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCE -->
+<section id="produce">
+  <div class="section-header">
+    <span class="section-label">Fresh Stock Daily</span>
+    <h2 class="section-title">Fresh Produce &<br>Daily Essentials</h2>
+    <p class="section-sub">We stock only the freshest items — sourced locally and restocked every morning so you always get the best quality.</p>
+  </div>
+  <div class="produce-grid">
+    <div class="produce-card"><span class="produce-emoji">🥦</span><div class="produce-name">Vegetables</div><div class="produce-tag">Fresh daily</div></div>
+    <div class="produce-card"><span class="produce-emoji">🍅</span><div class="produce-name">Tomatoes</div><div class="produce-tag">Farm fresh</div></div>
+    <div class="produce-card"><span class="produce-emoji">🥕</span><div class="produce-name">Carrots & Roots</div><div class="produce-tag">Seasonal</div></div>
+    <div class="produce-card"><span class="produce-emoji">🌾</span><div class="produce-name">Grains & Dal</div><div class="produce-tag">All varieties</div></div>
+    <div class="produce-card"><span class="produce-emoji">🛢️</span><div class="produce-name">Cooking Oil</div><div class="produce-tag">Top brands</div></div>
+    <div class="produce-card"><span class="produce-emoji">🧅</span><div class="produce-name">Onion & Garlic</div><div class="produce-tag">Always in stock</div></div>
+    <div class="produce-card"><span class="produce-emoji">🧂</span><div class="produce-name">Spices & Masala</div><div class="produce-tag">Full range</div></div>
+    <div class="produce-card"><span class="produce-emoji">🍞</span><div class="produce-name">Bread & Bakery</div><div class="produce-tag">Fresh mornings</div></div>
+    <div class="produce-card"><span class="produce-emoji">🥛</span><div class="produce-name">Milk & Dairy</div><div class="produce-tag">Daily fresh</div></div>
+    <div class="produce-card"><span class="produce-emoji">🍌</span><div class="produce-name">Fruits</div><div class="produce-tag">Seasonal picks</div></div>
+    <div class="produce-card"><span class="produce-emoji">🧴</span><div class="produce-name">Household Items</div><div class="produce-tag">All brands</div></div>
+    <div class="produce-card"><span class="produce-emoji">🛒</span><div class="produce-name">& Much More</div><div class="produce-tag">Visit us today</div></div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers">
+  <div class="section-header">
+    <span class="section-label">Save More</span>
+    <h2 class="section-title">Special Offers<br>& Deals</h2>
+    <p class="section-sub">Great prices every day — and even better deals on bulk purchases. Ask us in-store or call to know today's offers.</p>
+  </div>
+  <div class="offers-grid">
+    <div class="offer-card">
+      <span class="offer-corner">🥬</span>
+      <div class="offer-badge">Daily Deal</div>
+      <h3>Fresh Sabzi Combo</h3>
+      <p>Get a mixed vegetable combo at special everyday prices. Freshly sourced each morning.</p>
+    </div>
+    <div class="offer-card">
+      <span class="offer-corner">🌾</span>
+      <div class="offer-badge">Bulk Save</div>
+      <h3>Buy More, Pay Less</h3>
+      <p>Special discounts on bulk purchases of grains, dal, and staples. Great for families.</p>
+    </div>
+    <div class="offer-card">
+      <span class="offer-corner">🚚</span>
+      <div class="offer-badge">Delivery Offer</div>
+      <h3>Free Home Delivery</h3>
+      <p>Order groceries worth ₹500 or more and get free delivery right to your home in Deohara.</p>
+    </div>
+    <div class="offer-card">
+      <span class="offer-corner">🎁</span>
+      <div class="offer-badge">Loyalty</div>
+      <h3>Regular Customer Perks</h3>
+      <p>Our loyal customers get priority service, advance stock info, and special seasonal deals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section id="delivery">
+  <div class="delivery-layout">
+    <div>
+      <div class="section-header">
+        <span class="section-label">We Come To You</span>
+        <h2 class="section-title">Home Delivery<br>in Deohara</h2>
+        <p class="section-sub">Can't make it to the shop? No problem. Just give us a call and we'll bring your groceries to your door.</p>
+      </div>
+      <div class="delivery-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div><h4>Call Us</h4><p>Ring us on +91 99172 687186 and tell us what you need.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div><h4>We Pack Your Order</h4><p>We carefully pack fresh, quality items just for you.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div><h4>Delivered to Your Door</h4><p>We deliver right to your home in Deohara — fast and fresh.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="delivery-highlight">
+      <span class="big">🚚</span>
+      <p>Order groceries from the comfort of your home. Fast, fresh, and reliable delivery anywhere in Deohara.</p>
+      <a href="tel:+919917268718" class="delivery-phone">📞 Call Now to Order</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-label">Find Us</span>
+    <h2 class="section-title">Visit or Contact Us</h2>
+    <p class="section-sub">We're conveniently located near Sabzi Market on NH 10 Road. Come visit us or give us a call — we're always happy to help.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <span class="contact-icon">📍</span>
+      <h3>Address</h3>
+      <p>Near Sabzi Market<br>NH 10 Road, Deohara</p>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">📞</span>
+      <h3>Phone</h3>
+      <p><a href="tel:+919917268718">+91 99172 687186</a></p>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">⏰</span>
+      <h3>Shop Hours</h3>
+      <p>Monday – Sunday<br>7:00 AM – 9:00 PM</p>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">🚚</span>
+      <h3>Delivery Area</h3>
+      <p>Deohara & nearby areas<br>Call to confirm your area</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Deohara Fresh Market</span> · Near Sabzi Market, NH 10 Road, Deohara · 🏆 World's Best No.1 Shop</p>
+</footer>
+
+</body>
+</html>
